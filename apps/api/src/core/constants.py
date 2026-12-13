@@ -1,7 +1,8 @@
-import os
 from pathlib import Path
 
-UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "uploads/resumes"))
+from src.core.config import settings
+
+UPLOAD_DIR = Path(settings.UPLOAD_DIR)
 
 ALLOWED_RESUME_TYPES = {
     "application/pdf",
