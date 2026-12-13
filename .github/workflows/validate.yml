@@ -40,6 +40,7 @@ jobs:
           python-version: "3.11"
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --frozen --no-install-project
-      - run: uv run python -m compileall -q src migrations
+      - run: uv run python -m compileall -q src migrations tests
+      - run: uv run python -m unittest discover -s tests
       - run: uv run alembic upgrade head
       - run: uv run python -c "from src.main import app; print(app.title)"
