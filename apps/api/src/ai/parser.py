@@ -1,6 +1,5 @@
 import json
 import re
-from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 import ollama
@@ -33,8 +32,7 @@ class ResumeParser:
     def _parse_with_gemini(resume_text: str) -> str:
         url = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{settings.GEMINI_MODEL}:generateContent?"
-            + urlencode({"key": settings.GEMINI_API_KEY})
+            f"{settings.GEMINI_MODEL}:generateContent"
         )
         body = {
             "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
@@ -44,7 +42,10 @@ class ResumeParser:
         request = Request(
             url,
             data=json.dumps(body).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": settings.GEMINI_API_KEY or "",
+            },
             method="POST",
         )
         with urlopen(request, timeout=45) as response:
