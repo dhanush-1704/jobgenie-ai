@@ -75,10 +75,8 @@ export default function Home() {
   useEffect(() => {
     const saved = window.localStorage.getItem("jobgenie_token");
     if (saved) {
-      setToken(saved);
-      refresh(saved).catch(() => {
+      void refresh(saved).then(() => setToken(saved)).catch(() => {
         window.localStorage.removeItem("jobgenie_token");
-        setToken("");
       });
     }
   }, [refresh]);
@@ -256,7 +254,7 @@ export default function Home() {
             {selectedResumeData && !selectedResumeData.parsed_data && <p className="matcher-hint">This resume has not been parsed yet. Configure the resume AI provider on the API to enable skill extraction and meaningful matching.</p>}
             {match && <div className="match-results"><div className="score-card"><span className="score-number">{match.overall_score}<small>/100</small></span><strong>Overall alignment</strong><span className="score-caption">A guide to help you tailor your application — not a hiring prediction.</span></div><div className="breakdown"><h3>Score breakdown</h3>{Object.entries(match.ats_breakdown).map(([key, value]) => <div className="metric-row" key={key}><span>{key.replaceAll("_", " ")}</span><div className="metric-track"><i style={{ width: `${value}%` }} /></div><b>{value}%</b></div>)}</div><div className="insight-column"><div><h3>What aligns</h3>{match.strengths.length ? match.strengths.map((x) => <p className="insight good" key={x}>✓ {x}</p>) : <p className="muted">No strong matches identified yet.</p>}</div><div><h3>Skills to highlight</h3><div className="skill-tags">{match.skill_gap.matched_skills.map((x) => <span className="skill-tag" key={x}>{x}</span>)}</div></div><div><h3>Potential gaps</h3><div className="skill-tags">{match.skill_gap.missing_skills.length ? match.skill_gap.missing_skills.map((x) => <span className="skill-tag missing" key={x}>{x}</span>) : <span className="muted">No required-skill gaps detected.</span>}</div></div><div><h3>Next steps</h3>{match.suggestions.map((x) => <p className="insight" key={x}>↗ {x}</p>)}</div></div></div>}
           </section>
-          <footer className="app-footer"><span>JobGenie AI <span className="brand-dot">.</span></span><span>Build a career story you're proud of.</span><a href="https://github.com/dhanush-1704/jobgenie-ai" target="_blank" rel="noreferrer">Open source project ↗</a></footer>
+          <footer className="app-footer"><span>JobGenie AI <span className="brand-dot">.</span></span><span>Build a career story you are proud of.</span><a href="https://github.com/dhanush-1704/jobgenie-ai" target="_blank" rel="noreferrer">Open source project ↗</a></footer>
         </div>
       </section>
     </main>
