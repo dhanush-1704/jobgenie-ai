@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, deploy/mvp]
+    branches: [main]
 
 jobs:
   web-build:
@@ -20,6 +20,10 @@ jobs:
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
       - run: npm ci
+      - name: Report dependency audit summary
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node -e 'const a=require("/tmp/npm-audit.json"); console.log("Audit totals:", JSON.stringify(a.metadata?.vulnerabilities || {})); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(name + ": " + v.severity + "; range=" + v.range + "; fix=" + JSON.stringify(v.fixAvailable));'
       - run: npm run lint
       - run: npm run build
 
