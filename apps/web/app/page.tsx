@@ -75,7 +75,7 @@ export default function Home() {
   useEffect(() => {
     const saved = window.localStorage.getItem("jobgenie_token");
     if (saved) {
-      void refresh(saved).then(() => setToken(saved)).catch(() => {
+      void Promise.resolve().then(() => refresh(saved)).then(() => setToken(saved)).catch(() => {
         window.localStorage.removeItem("jobgenie_token");
       });
     }
