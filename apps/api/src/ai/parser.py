@@ -1,5 +1,4 @@
 import json
-import os
 import re
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -38,7 +37,7 @@ class ResumeParser:
             + urlencode({"key": settings.GEMINI_API_KEY})
         )
         body = {
-            "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
             "contents": [{"role": "user", "parts": [{"text": build_resume_prompt(resume_text)}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         }
@@ -57,7 +56,7 @@ class ResumeParser:
 
     @staticmethod
     def _parse_with_ollama(resume_text: str) -> str:
-        host = os.getenv("OLLAMA_HOST")
+        host = settings.OLLAMA_HOST
         client = ollama.Client(host=host) if host else ollama.Client()
         response = client.chat(
             model=settings.OLLAMA_MODEL,
