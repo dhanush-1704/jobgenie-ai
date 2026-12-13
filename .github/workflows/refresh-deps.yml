@@ -3,8 +3,6 @@ name: Refresh vulnerable web dependencies
 on:
   push:
     branches: [deploy/mvp]
-    paths:
-      - ".github/workflows/refresh-deps.yml"
 
 permissions:
   contents: write
