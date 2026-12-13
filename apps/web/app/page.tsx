@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 
 type User = { id: number; email: string; full_name: string };
 type Resume = {
@@ -240,7 +240,7 @@ export default function Home() {
           <div className="section-heading"><div><span className="eyebrow">GET THINGS MOVING</span><h2>Your workspace</h2></div><span className="section-note">Your information stays private to your account.</span></div>
           <div className="workspace-grid">
             <section className="panel" id="resumes"><div className="panel-heading"><div><span className="panel-icon lavender">▤</span><div><h3>Resume library</h3><p>Keep your best experience ready.</p></div></div><span className="count-badge">{resumes.length} saved</span></div>
-              <form className="compact-form" onSubmit={uploadResume}><label>Resume name<input value={resumeTitle} onChange={(e) => setResumeTitle(e.target.value)} placeholder="e.g. Data Scientist Resume" required /></label><label className="file-drop"><input type="file" accept=".pdf,.docx" onChange={(e) => setResumeFile(e.target.files?.[0] || null)} required /><span className="file-symbol">↑</span><span><strong>{resumeFile?.name || "Choose a PDF or DOCX file"}</strong><small>Maximum file size: 5 MB</small></span></label><button className="button button-dark button-full" disabled={busy || !resumeFile}>{busy ? "Working…" : "Upload resume"} <span>↗</span></button></form>
+              <form className="compact-form" onSubmit={uploadResume}><label>Resume name<input value={resumeTitle} onChange={(e) => setResumeTitle(e.target.value)} placeholder="e.g. Data Scientist Resume" required /></label><label className="file-drop"><input type="file" accept=".pdf,.docx" onChange={(e) => setResumeFile(e.target.files?.[0] || null)} /><span className="file-symbol">↑</span><span><strong>{resumeFile?.name || "Choose a PDF or DOCX file"}</strong><small>Maximum file size: 5 MB</small></span></label><button className="button button-dark button-full" disabled={busy || !resumeFile}>{busy ? "Working…" : "Upload resume"} <span>↗</span></button></form>
               <div className="list-divider" />
               {resumes.length === 0 ? <div className="empty-state"><span>▤</span><strong>Your resume library is empty</strong><p>Upload a resume to start building your career profile.</p></div> : <div className="item-list">{resumes.map((resume) => <div className="resume-item" key={resume.id}><span className="file-badge">{resume.original_filename.split(".").pop()?.toUpperCase() || "FILE"}</span><span className="item-copy"><strong>{resume.title}</strong><small>{resume.original_filename} · {(resume.file_size / 1024).toFixed(0)} KB</small></span>{resume.is_default ? <span className="default-tag">Default</span> : <button className="text-button" onClick={() => setDefaultResume(resume.id)}>Set default</button>}</div>)}</div>}
             </section>
