@@ -120,6 +120,7 @@ export default function Home() {
 
   async function uploadResume(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     if (!resumeFile || !token) return;
     setBusy(true); setError(""); setNotice("");
     const data = new FormData();
@@ -130,7 +131,7 @@ export default function Home() {
       await refresh(token);
       setResumeFile(null);
       setNotice("Resume uploaded. If parsing is configured, extracted details are ready to use.");
-      (event.currentTarget as HTMLFormElement).reset();
+      formElement.reset();
     } catch (err) { setError(err instanceof Error ? err.message : "Resume upload failed."); }
     finally { setBusy(false); }
   }
